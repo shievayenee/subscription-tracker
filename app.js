@@ -1,16 +1,21 @@
 import express from 'express';
-import { port } from './config/env.js';
+import { DB_URI, PORT } from './config/env.js';
 import userRouter from './routes/user.routes.js';
 import subscriptionRouter from './routes/subscription.routes.js';
 import authRouter from './routes/auth.routes.js';
-
+import connectToDatabase from './database/mongodb.js';
 const app = express();
 app.use('/api/v1/auth',authRouter);
+app.use('/api/v1/users', userRouter);
+app.use('/api/v1/subscriptions',subscriptionRouter);
 app.get('/',(req,res) =>{
     res.send('welcome to the sub tracker');
 });
-app.listen(5500,()=>{
-    console.log('port running ${PORT}');
+app.listen(PORT,async()=>{
+    console.log(`port running :${PORT}`);
+    await connectToDatabase();
 }); 
+
+
 
 export default app;
