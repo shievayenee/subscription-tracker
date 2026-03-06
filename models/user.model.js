@@ -1,14 +1,14 @@
 import mongoose from "mongoose";
 const userSchema = new mongoose.Schema({
     name: {
-        type:String;
+        type:String,
         required:[true,'username is created'],
         trim: true,
         minLength: 2,
         maxLength: 50,
     },
     email:{
-        type:String;
+        type:String,
         required:[true,'user email is required'],
         unique: true,
         trim:true,
